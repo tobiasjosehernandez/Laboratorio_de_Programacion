@@ -428,6 +428,10 @@ header nav {
     accent-color: var(--acento);
 }
 
+.error {
+    color: red;
+}
+
 @media (min-width: 720px) {
     .carrito__contenedor {
         grid-template-columns: minmax(0, 1fr) 280px;

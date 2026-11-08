@@ -68,14 +68,17 @@
                     <div class="formulario-pedido__campo">
                         <label for="nombre">Nombre</label>
                         <input type="text" id="nombre" placeholder="Ingresá tu nombre" required>
+                        <small class = "error" id = "error_nombre"></small>
                     </div>
                     <div class="formulario-pedido__campo">
                         <label for="apellido">Apellido</label>
                         <input type="text" id="apellido" placeholder="Ingresá tu apellido" required>
+                        <small class = "error" id = "error_apellido"></small>
                     </div>
                     <div class="formulario-pedido__campo formulario-pedido__campo--completo">
                         <label for="direccion">Dirección</label>
-                        <input type="text" id="direccion" placeholder="Ingresá la dirección del pedido" required>
+                        <input type="text" id="direccion" placeholder="Ingresá la dirección del pedido (en caso de retirar del local poner 'retiro del local')" required>
+                        <small class = "error" id = "error_direccion"></small>
                     </div>
                     <div class="formulario-pedido__campo formulario-pedido__campo--completo">
                         <label for="agregado">Agregados o descripción <span>(opcional)</span></label>

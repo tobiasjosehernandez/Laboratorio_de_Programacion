@@ -131,7 +131,9 @@ function crearItemCarrito(item) {
   // document.createElement("div") crea un nuevo elemento <div> en el DOM
   elemento.classList.add("item-carrito");
   // agrega la clase CSS "item-carrito" al <div> creado, para aplicar estilos
-
+  elemento.dataset.id = item.id;
+  // dataset.id almacena el id del item en un atributo data-id del <div>,
+  //  para poder identificarlo fácilmente más adelante
   const nombre = document.createElement("h3");
   nombre.classList.add("item-carrito__nombre");
   nombre.textContent = `🍕 ${item.nombre}`;
@@ -143,8 +145,20 @@ function crearItemCarrito(item) {
   const subtotal = document.createElement("p");
   subtotal.classList.add("item-carrito__subtotal");
   subtotal.textContent = `Subtotal: $${item.precio * item.cantidad}`;
+  // botones dentro del carrito
+  const btn_restar = document.createElement("button");
+  btn_restar.classList.add("item-carrito__btn_restar");
+  btn_restar.textContent = "-";
 
-  elemento.append(nombre, cantidad, subtotal);
+  const btn_agregar = document.createElement("button");
+  btn_agregar.classList.add("item-carrito_btn__agregar");
+  btn_agregar.textContent = "+";
+  
+  const btn_eliminar = document.createElement("button");
+  btn_eliminar.classList.add("item-carrito__btn_eliminar");
+  btn_eliminar.textContent = "Eliminar";
+
+  elemento.append(nombre, cantidad, subtotal,  btn_restar,btn_agregar, btn_eliminar);
   // Inserta el nombre, la cantidad y el subtotal dentro del <div> principal.
   // append → inserta al final del contenedor
   return elemento;
@@ -229,6 +243,24 @@ if (formularioCheckout) {
   formularioCheckout.addEventListener("submit", event => {
     event.preventDefault();
     // Previene que el formulario se envíe de la manera tradicional, lo que recargaría la página.
+    //VALIDACIONES DE FORMULARIO 
+    if (nombre.value.trim().length < 3){
+      // trim() elimina los espacios en blanco al inicio y al final del valor del campo de texto
+      error_nombre.textContent = "INGRESA UN NOMBRE VALIDO (MINIMO 3 LETRAS)";
+      console.log("ERROR: Nombre inválido");
+      return;
+    } else 
+    if (apellido.value.trim().length < 4){
+      error_apellido.textContent = "INGRESA UN APELLIDO VALIDO (MINIMO 4 LETRAS)";
+      console.log("ERROR: Apellido inválido");
+      return;
+    }
+    if (direccion.value.trim().length < 5){
+      error_direccion.textContent = "INGRESA UNA DIRECCION VALIDA (MINIMO 5 LETRAS)";
+      console.log("ERROR: Dirección inválida");
+      return;
+    }
+
     if (carrito.length === 0) {
       // Si el carrito está vacío, se muestra un mensaje de alerta y se detiene el proceso de compra.
       alert("El carrito está vacío. Agregá una pizza antes de realizar la compra.");
@@ -244,11 +276,14 @@ if (formularioCheckout) {
      actualizarVistaCarrito();
      formularioCheckout.reset();
       //  limpia los campos del formulario después de enviar la compra
+      console.log("formulario enviado correctamente, carrito vaciado y vista actualizada");
     alert("¡Pedido realizado con éxito! Gracias por elegir PizzaDelivery.");
   });
 }
 
 // Delegación de eventos para los botones de las cartas.
+// Number.parseInt() convierte un string a número entero,
+// y el segundo parámetro (10) indica que se trata de base decimal.
 if (cartasPizzas) {
   cartasPizzas.addEventListener("click", event => {
     const tarjeta = event.target.closest(".pizzas");
@@ -273,4 +308,40 @@ if (cartasPizzas) {
       console.log("carrito actualizado correctamente");
     }
   });
+}
+// Delegacion de eventos para los botones dentro del carrito
+if (listaCarrito) {
+  listaCarrito.addEventListener("click", event => {
+    const item = event.target.closest(".item-carrito");
+    if (!item) return;
+
+    if (item){
+      console.log("se hizo click en el item del carrito");
+    }
+
+    const btn_agregar = event.target.closest(".item-carrito_btn__agregar");
+    const btn_restar = event.target.closest(".item-carrito__btn_restar");
+    const btn_eliminar = event.target.closest(".item-carrito__btn_eliminar");
+
+    if (!btn_agregar && !btn_restar && !btn_eliminar) return;
+
+    const itemId = Number.parseInt(item.dataset.id, 10);
+    if (btn_agregar) {
+      cambiarCantidad(itemId, 1);
+      console.log(`Botón "+" presionado para el item con ID: ${itemId}`);
+      console.log("Carrito actualizado correctamente");
+    }
+    if (btn_restar) {
+      cambiarCantidad(itemId, -1);
+      console.log(`Botón "-" presionado para el item con ID: ${itemId}`);
+      console.log("Carrito actualizado correctamente");
+    }
+    if (btn_eliminar) {
+      eliminarDelCarrito(itemId);
+      console.log(`Botón "Eliminar" presionado para el item con ID: ${itemId}`);
+      console.log("Carrito actualizado correctamente");
+    }
+
+
+  })
 }
