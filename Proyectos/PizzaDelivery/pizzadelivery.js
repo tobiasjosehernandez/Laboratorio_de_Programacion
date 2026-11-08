@@ -234,11 +234,16 @@ if (formularioCheckout) {
       alert("El carrito está vacío. Agregá una pizza antes de realizar la compra.");
       return;
     }
+     console.log("Formulario enviado");
      carrito = [];
-     // actualizo el carrito a vacio
+      //Problema a la hora de recargar la pagina: 
+      // carrito = [] vacia el carrito en memoria, pero no actualiza el localStorage ni la vista del carrito
+      //  actualizo el carrito a vacio
+     guardarEnStorage("carrito",carrito);
+      //  Solucion: utilizar guardarEnStorage() para actualizar el localStorage con el carrito vacío
      actualizarVistaCarrito();
      formularioCheckout.reset();
-    //  limpia los campos del formulario después de enviar la compra
+      //  limpia los campos del formulario después de enviar la compra
     alert("¡Pedido realizado con éxito! Gracias por elegir PizzaDelivery.");
   });
 }
