@@ -115,7 +115,59 @@ header nav {
 
 
 .menu ul li a:hover {
-    color: var(--fondo);
+    color: var(--acento);
+}
+
+/* =========================================================
+   FILTRO POR CATEGORÍA
+   ========================================================= */
+
+#categorias_texto {
+    margin: 24px 16px 10px;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.categorias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 18px;
+    padding: 0 16px;
+}
+
+.categorias button {
+    min-width: 100px;
+    padding: 9px 18px;
+    color: var(--primario);
+    background-color: var(--fondo);
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.categorias button:hover {
+    color: #fff;
+    background-color: var(--acento);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(48, 37, 31, 0.2);
+}
+
+.categorias button.activo {
+    color: #fff;
+    background-color: var(--acento);
+    box-shadow: 0 4px 10px rgba(48, 37, 31, 0.2);
+}
+
+.categorias button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
 }
 
 

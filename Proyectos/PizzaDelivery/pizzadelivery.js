@@ -11,15 +11,56 @@ if (tituloLogo) {
   console.log(`Titulo de la pagina: ${tituloLogo.textContent}`);
 }
 
+const categoriasTexto = document.getElementById("categorias_texto");
+if (categoriasTexto) {
+  categoriasTexto.textContent = "Filtra por categoria ⬇";
+}
+
+// Filtro de categorias
+
+const categorias = document.getElementById("categorias");
+if (categorias) {
+  categorias.addEventListener("click", evento => {
+    const btn_t = evento.target.closest(".btn_categorias_T");
+    const btn_p = evento.target.closest(".btn_categorias_P");
+    const btn_pr = evento.target.closest(".btn_categorias_PR");
+    const boton = evento.target.closest("button");
+    if (!boton) return;
+
+    categorias.querySelectorAll("button").forEach(boton => {
+      boton.classList.remove("activo");
+    })
+    boton.classList.add("activo");
+    if (btn_t){
+      console.log("Categoria: Todas")
+      renderizarPizzas(pizzas);
+    }
+    if (btn_p) {
+      const filtradas = pizzas.filter(pizza => pizza.categoria === "Pizzas");
+      console.log("Categoria: Pizzas");
+      renderizarPizzas(filtradas)
+    }
+    if (btn_pr) {
+      const filtradas = pizzas.filter(pizza => pizza.categoria === "Promos");
+      console.log("Categoria: Promos");
+      renderizarPizzas(filtradas);
+    }
+    });
+  }
+
+
+
+
 //agregar las cartas de pizzas al html con dom
 
 const cartasPizzas = document.getElementById("cartas_pz");
-// if (cartasPizzas) Verifica que el elemento exista antes de trabajar con él.
-if (cartasPizzas) {
+function renderizarPizzas(listaPizzas) {
+  // if (cartasPizzas) Verifica que el elemento exista antes de trabajar con él. 
+  if (!cartasPizzas) return;
   // cartasPizzas.innerHTML modifica el contenido HTML interno del contenedor.
   // pizzas.map() Recorre el arreglo pizzas.
   // Cada elemento del arreglo se guarda temporalmente en la variable pizza(pizza =>).
-  cartasPizzas.innerHTML = pizzas.map(pizza => `
+  cartasPizzas.innerHTML = listaPizzas.map(pizza => `
     <article class="pizzas" data-id="${pizza.id}">
       <img src="${pizza.imagen}" alt="${pizza.nombre}">
       <h2 class="nombre">${pizza.nombre}</h2>
@@ -36,7 +77,7 @@ if (cartasPizzas) {
   // El método join("")
   // concatena todas las tarjetas generadas para construir un único bloque HTML que se insertará en la página.
 }
-
+renderizarPizzas(pizzas);
 //CARRITO CON localStorage
 
 // Estado del carrito: se recupera al cargar la página.
@@ -247,18 +288,21 @@ if (formularioCheckout) {
     if (nombre.value.trim().length < 3){
       // trim() elimina los espacios en blanco al inicio y al final del valor del campo de texto
       error_nombre.textContent = "INGRESA UN NOMBRE VALIDO (MINIMO 3 LETRAS)";
-      console.log("ERROR: Nombre inválido");
       return;
-    } else 
+    } else {
+      error_nombre.textContent = "";
+    }
     if (apellido.value.trim().length < 4){
       error_apellido.textContent = "INGRESA UN APELLIDO VALIDO (MINIMO 4 LETRAS)";
-      console.log("ERROR: Apellido inválido");
       return;
+    } else {
+      error_apellido.textContent = "";
     }
     if (direccion.value.trim().length < 5){
       error_direccion.textContent = "INGRESA UNA DIRECCION VALIDA (MINIMO 5 LETRAS)";
-      console.log("ERROR: Dirección inválida");
       return;
+    } else {
+      error_direccion.textContent = "";
     }
 
     if (carrito.length === 0) {
