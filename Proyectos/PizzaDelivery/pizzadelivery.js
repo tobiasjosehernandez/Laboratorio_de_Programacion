@@ -24,7 +24,7 @@ function mostrarToast(mensaje) {
   toast.className = "toast";
   toast.textContent = mensaje;
   document.body.appendChild(toast);
-  setTimeout(() => toast.remove(), 2500)
+  setTimeout(() => toast.remove(), 3500)
 }
 
 if (true) {
@@ -89,15 +89,15 @@ function renderizarPizzas(listaPizzas) {
     // El método join("")
     // concatena todas las tarjetas generadas para construir un único bloque HTML que se insertará en la página.
   }
-  renderizarPizzas(pizzas);
-  //CARRITO CON localStorage
+renderizarPizzas(pizzas);
+//CARRITO CON localStorage
   
-  // Estado del carrito: se recupera al cargar la página.
-  let carrito = leerDeStorage("carrito", []);
+// Estado del carrito: se recupera al cargar la página.
+let carrito = leerDeStorage("carrito", []);
   
-  //Operaciones del carrito
+//Operaciones del carrito
   
-  function agregarAlCarrito(id) {
+function agregarAlCarrito(id) {
     const pizzaSeleccionada = pizzas.find(pizza => pizza.id === id);
     // pizzas.find() busca la pizza con el id correspondiente en el arreglo pizzas y la almacena en pizzaSeleccionada.
     if (!pizzaSeleccionada) return;
@@ -107,11 +107,11 @@ function renderizarPizzas(listaPizzas) {
     if (itemExistente) {
       // si la pizza ya está en el carrito, se incrementa su cantidad.
       itemExistente.cantidad++;
-      console.log(`Cantidad de "${itemExistente.nombre}" aumentada a ${itemExistente.cantidad}`);
+      // console.log(`Cantidad de "${itemExistente.nombre}" aumentada a ${itemExistente.cantidad}`);
     } else {
       // si la pizza no está en el carrito, se agrega(push()) con cantidad 1.
       carrito.push({ ...pizzaSeleccionada, cantidad: 1 });
-      console.log(`"${pizzaSeleccionada.nombre}" agregado al carrito`);
+      // console.log(`"${pizzaSeleccionada.nombre}" agregado al carrito`);
       // El operador ... copia todas las propiedades del objeto pizzaSeleccionada en un nuevo objeto.
       // Luego se agrega la propiedad cantidad con valor 1 antes de guardar el objeto en el carrito.
     }
@@ -119,18 +119,18 @@ function renderizarPizzas(listaPizzas) {
     // guardarEnStorage() guarda el estado actualizado del carrito en localStorage.
     actualizarVistaCarrito();
     // actualizarVistaCarrito() actualiza la interfaz de usuario para reflejar los cambios en el carrito.
-  }
-  //debounce y sin resultado
-  const input = document.getElementById("buscador");
+}
+//debounce y sin resultado
+const input = document.getElementById("buscador");
   
 function debounce(funcion, delay = 500) {
   let temporizador;
 
-  return function (...args) {
+  return function () {
     clearTimeout(temporizador);
 
     temporizador = setTimeout(() => {
-      funcion(...args);
+      funcion();
     }, delay);
   };
 }
@@ -225,7 +225,7 @@ if (input) {
     //  para poder identificarlo fácilmente más adelante
     const nombre = document.createElement("h3");
     nombre.classList.add("item-carrito__nombre");
-    nombre.textContent = `🍕 ${item.nombre}`;
+    nombre.textContent = `🍕 hola ${item.nombre}`;
     
     const cantidad = document.createElement("p");
     cantidad.classList.add("item-carrito__cantidad");
@@ -240,7 +240,7 @@ if (input) {
     btn_restar.textContent = "-";
     
     const btn_agregar = document.createElement("button");
-    btn_agregar.classList.add("item-carrito_btn__agregar");
+    btn_agregar.classList.add("item-carrito__btn_agregar");
     btn_agregar.textContent = "+";
     
     const btn_eliminar = document.createElement("button");
@@ -261,11 +261,9 @@ if (input) {
     // Obtiene el mensaje que indica que el carrito está vacío
     const spanTotal = document.getElementById("total");
     // Obtiene el elemento donde se mostrará el total del carrito
-    if (!listaCarrito) return;
-    // Si no se encuentra el contenedor del carrito, la función termina sin hacer nada.
     
     listaCarrito.querySelectorAll(".item-carrito").forEach(item => item.remove());
-    // Busca todos los productos mostrados actualmente y los elimina.
+    // Busca todos  losproductos mostrados actualmente y los elimina.
     // Esto asegura que la lista se actualice correctamente cada vez que se renderiza el carrito.
     
     carrito.forEach(item => {
@@ -274,10 +272,11 @@ if (input) {
     });
     
     if (carritoVacio) {
-      carritoVacio.style.display = carrito.length === 0 ? "block" : "none";
-      // Si el carrito está vacío, muestra el mensaje; si no, lo oculta.
-      // El operador ternario (condición ? valorSiVerdadero : valorSiFalso)
-      // se utiliza para decidir el estilo de visualización.
+      if (carrito.length === 0) {
+        carritoVacio.style.display = "block";
+      } else {
+        carritoVacio.style.display = "none";
+      }
     }
     if (spanTotal) {
       spanTotal.textContent = `$${calcularSubtotal()}`;
@@ -302,8 +301,12 @@ function actualizarCantidadesEnCartas() {
     // dataset — acceso directo a los atributos data-*
     // data-id → element.dataset.id
     const item = carrito.find(producto => producto.id === id);
-    tarjeta.querySelector(".cantidad").textContent = item ? item.cantidad : 0;
-    // Si el item está en el carrito, muestra su cantidad; si no, muestra 0.
+    if (item) {
+      tarjeta.querySelector(".cantidad").textContent = item.cantidad;
+    } else {
+      tarjeta.querySelector(".cantidad").textContent = 0;
+    }
+      // Si el item está en el carrito, muestra su cantidad; si no, muestra 0.
   });
   // console.log("Cantidades en cartas actualizadas correctamente");
 }
@@ -418,7 +421,7 @@ if (listaCarrito) {
       console.log("se hizo click en el item del carrito");
     }
 
-    const btn_agregar = event.target.closest(".item-carrito_btn__agregar");
+    const btn_agregar = event.target.closest(".item-carrito__btn_agregar");
     const btn_restar = event.target.closest(".item-carrito__btn_restar");
     const btn_eliminar = event.target.closest(".item-carrito__btn_eliminar");
 

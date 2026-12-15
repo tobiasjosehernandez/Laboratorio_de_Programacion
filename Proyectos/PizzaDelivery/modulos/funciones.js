@@ -3,7 +3,11 @@ export function leerDeStorage(clave, valorPorDefecto = null) {
   try {
     const item = localStorage.getItem(clave);
     // getItem() Busca en el localStorage el dato asociado a la clave recibida
-    return item ? JSON.parse(item) : valorPorDefecto;
+    if (item) {
+      return JSON.parse(item);
+    } else {
+      return valorPorDefecto;
+    }
     // Si encontró un dato (item), lo convierte de texto JSON a un objeto JavaScript con JSON.parse().
     // Si no encontró nada, devuelve el valor por defecto.
   } catch (error) {
